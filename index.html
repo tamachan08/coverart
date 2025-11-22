@@ -14,9 +14,42 @@
 </head>
 
 <body>
-  <div id="app">
+  <!-- Password Protection Screen -->
+  <div id="auth-screen" class="auth-screen">
+    <div class="auth-container">
+      <div class="auth-logo">
+        <div class="logo-icon">🎨</div>
+        <h1>Cover Art Generator</h1>
+        <p class="auth-subtitle">Premium Access Required</p>
+      </div>
+      <form id="auth-form" class="auth-form">
+        <div class="input-group">
+          <input type="password" id="password-input" class="auth-input" placeholder="Enter Access Code"
+            autocomplete="off" required />
+          <label for="password-input" class="input-label">Access Code</label>
+        </div>
+        <button type="submit" class="auth-btn">
+          <span class="btn-text">Unlock</span>
+          <span class="btn-icon">🔓</span>
+        </button>
+        <p id="auth-error" class="auth-error"></p>
+      </form>
+      <div class="auth-footer">
+        <p>✨ Create stunning AI-powered album covers</p>
+      </div>
+    </div>
+    <div class="auth-background">
+      <div class="gradient-orb orb-1"></div>
+      <div class="gradient-orb orb-2"></div>
+      <div class="gradient-orb orb-3"></div>
+    </div>
+  </div>
+
+  <!-- Main App (Hidden by default) -->
+  <div id="app" class="hidden">
     <header class="app-header">
       <h1>Cover Art Generator</h1>
+      <button id="logout-btn" class="logout-btn" title="Logout">🚪</button>
     </header>
     <main class="app-main">
       <aside class="controls">

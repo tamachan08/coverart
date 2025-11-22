@@ -1,6 +1,102 @@
 import html2canvas from 'html2canvas';
 import './style.css';
 
+// ============================================
+// PASSWORD PROTECTION SYSTEM
+// ============================================
+
+const CORRECT_PASSWORD = 'coverart2024'; // ← ここでパスワードを変更できます
+
+// Check if user is already authenticated
+function checkAuth() {
+  return sessionStorage.getItem('authenticated') === 'true';
+}
+
+// Show/Hide screens
+function showAuthScreen() {
+  document.getElementById('auth-screen').classList.remove('hidden');
+  document.getElementById('app').classList.add('hidden');
+}
+
+function showMainApp() {
+  document.getElementById('auth-screen').classList.add('hidden');
+  document.getElementById('app').classList.remove('hidden');
+}
+
+// Handle authentication
+function handleAuth(event) {
+  event.preventDefault();
+
+  const passwordInput = document.getElementById('password-input');
+  const errorEl = document.getElementById('auth-error');
+  const password = passwordInput.value.trim();
+
+  if (password === CORRECT_PASSWORD) {
+    // Success!
+    sessionStorage.setItem('authenticated', 'true');
+    errorEl.textContent = '';
+    passwordInput.value = '';
+
+    // Smooth transition
+    const authScreen = document.getElementById('auth-screen');
+    authScreen.style.opacity = '0';
+    authScreen.style.transition = 'opacity 0.3s ease';
+
+    setTimeout(() => {
+      showMainApp();
+      authScreen.style.opacity = '1';
+    }, 300);
+  } else {
+    // Failed
+    errorEl.textContent = '⚠️ Invalid access code. Please try again.';
+    passwordInput.value = '';
+    passwordInput.focus();
+
+    // Shake animation
+    passwordInput.style.animation = 'none';
+    setTimeout(() => {
+      passwordInput.style.animation = 'shake 0.4s ease';
+    }, 10);
+  }
+}
+
+// Handle logout
+function handleLogout() {
+  if (confirm('Are you sure you want to logout?')) {
+    sessionStorage.removeItem('authenticated');
+
+    const app = document.getElementById('app');
+    app.style.opacity = '0';
+    app.style.transition = 'opacity 0.3s ease';
+
+    setTimeout(() => {
+      showAuthScreen();
+      app.style.opacity = '1';
+    }, 300);
+  }
+}
+
+// Initialize authentication on page load
+window.addEventListener('DOMContentLoaded', () => {
+  // Setup auth form
+  const authForm = document.getElementById('auth-form');
+  const logoutBtn = document.getElementById('logout-btn');
+
+  authForm.addEventListener('submit', handleAuth);
+  logoutBtn.addEventListener('click', handleLogout);
+
+  // Check authentication status
+  if (checkAuth()) {
+    showMainApp();
+  } else {
+    showAuthScreen();
+  }
+});
+
+// ============================================
+// MAIN APPLICATION
+// ============================================
+
 document.addEventListener('DOMContentLoaded', () => {
   // Controls
   const modeBtns = document.querySelectorAll('.toggle-btn');
