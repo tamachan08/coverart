@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cover Art Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Dancing+Script:wght@700&family=Inter:wght@400;700;900&family=Orbitron:wght@700;900&family=Oswald:wght@700&family=Permanent+Marker&family=Playfair+Display:ital,wght@1,700&family=Press+Start+2P&family=Righteous&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+  <div id="app">
+    <header class="app-header">
+      <h1>Cover Art Generator</h1>
+    </header>
+    <main class="app-main">
+      <aside class="controls">
+
+        <div class="control-group">
+          <label>Background Source</label>
+          <div class="source-toggles">
+            <button id="mode-ai" class="toggle-btn active">AI Art</button>
+            <button id="mode-upload" class="toggle-btn">Upload</button>
+          </div>
+        </div>
+
+        <!-- AI Controls -->
+        <div id="controls-ai" class="source-controls">
+          <div class="control-group">
+            <label for="title-text">Title</label>
+            <input type="text" id="title-text" placeholder="Album Title">
+          </div>
+          <div class="control-group">
+            <label for="artist-text">Artist</label>
+            <input type="text" id="artist-text" placeholder="Artist Name">
+          </div>
+          <div class="control-group">
+            <label for="genre-input">Music Genre</label>
+            <input type="text" id="genre-input" placeholder="e.g. J-Pop, Rock, Jazz...">
+          </div>
+          <div class="control-group">
+            <label for="style-select">Visual Style</label>
+            <select id="style-select">
+              <option value="auto">Auto (Based on Genre)</option>
+              <option value="photographic">Photorealistic</option>
+              <option value="illustration">Illustration / Anime</option>
+              <option value="3d-render">3D Render / CGI</option>
+              <option value="oil-painting">Oil Painting</option>
+              <option value="watercolor">Watercolor</option>
+              <option value="cyberpunk">Cyberpunk / Neon</option>
+              <option value="retro">Retro / Vintage</option>
+              <option value="minimal">Minimalist</option>
+              <option value="abstract">Abstract</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="lyrics-text">Lyrics / Mood</label>
+            <textarea id="lyrics-text" rows="4" placeholder="Paste lyrics or describe the mood..."></textarea>
+          </div>
+          <div class="control-group">
+            <label for="ai-prompt">AI Generated Prompt (Editable)</label>
+            <textarea id="ai-prompt" rows="2" placeholder="Prompt will appear here..." class="prompt-box"></textarea>
+          </div>
+
+
+          <div class="control-group">
+            <button id="generate-btn" class="btn secondary">✨ Analyze & Generate Art</button>
+          </div>
+        </div>
+
+        <!-- Upload Controls -->
+        <div id="controls-upload" class="source-controls hidden">
+          <div class="control-group">
+            <label for="image-upload" class="file-upload-label">
+              <span>Click to Upload Image</span>
+              <input type="file" id="image-upload" accept="image/*">
+            </label>
+          </div>
+        </div>
+
+
+        <hr class="divider">
+
+        <!-- Position Adjustment -->
+        <div class="control-group">
+          <label>Adjust Title Position</label>
+          <div class="position-controls">
+            <button id="title-up" class="pos-btn">▲</button>
+            <div class="pos-row">
+              <button id="title-left" class="pos-btn">◀</button>
+              <button id="title-reset" class="pos-btn small">R</button>
+              <button id="title-right" class="pos-btn">▶</button>
+            </div>
+            <button id="title-down" class="pos-btn">▼</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label>Adjust Artist Position</label>
+          <div class="position-controls">
+            <button id="artist-up" class="pos-btn">▲</button>
+            <div class="pos-row">
+              <button id="artist-left" class="pos-btn">◀</button>
+              <button id="artist-reset" class="pos-btn small">R</button>
+              <button id="artist-right" class="pos-btn">▶</button>
+            </div>
+            <button id="artist-down" class="pos-btn">▼</button>
+          </div>
+        </div>
+
+        <hr class="divider">
+
+        <!-- Font Size & Aspect Ratio -->
+        <div class="control-group">
+          <label>Font Size</label>
+          <div class="size-controls">
+            <div class="size-row">
+              <span>Title:</span>
+              <button id="title-size-down" class="pos-btn small">-</button>
+              <button id="title-size-up" class="pos-btn small">+</button>
+            </div>
+            <div class="size-row">
+              <span>Artist:</span>
+              <button id="artist-size-down" class="pos-btn small">-</button>
+              <button id="artist-size-up" class="pos-btn small">+</button>
+            </div>
+          </div>
+        </div>
+
+        <hr class="divider">
+
+
+
+        <div class="control-group">
+          <button id="download-btn" class="btn primary">Download Cover</button>
+        </div>
+      </aside>
+      <section class="preview-area">
+        <div id="cover-preview" class="cover-preview">
+          <div class="cover-content">
+            <h1 id="preview-title">Album Title</h1>
+            <p id="preview-artist">Artist Name</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
